@@ -468,5 +468,15 @@
 
 })();
 </script>
+<script>/* Contador anonimo Paco (sin cookies) */
+(function(){try{var NS="paco-864001ed3d850b7a",K="portada";
+function hit(k){try{fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+k,{keepalive:true,mode:"cors"}).catch(function(){});}catch(e){}}
+try{if(!localStorage.getItem("paco-contado")){localStorage.setItem("paco-contado","1");hit("persoas");}}catch(e){}
+if(K==="portada"){hit("entradas");}
+else{hit("partidas-"+K);hit("partidas-total");
+document.addEventListener("click",function(ev){var t=ev.target&&ev.target.closest?ev.target.closest("button,a"):null;
+if(t&&/Outra vez/.test(t.textContent||"")){hit("partidas-"+K);hit("partidas-total");}},true);}
+}catch(e){}})();
+</script>
 </body>
 </html>
