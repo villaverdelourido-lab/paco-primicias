@@ -7355,7 +7355,7 @@
   // xesto do usuario. Non crea obxectos nin toca o debuxo, así que
   // non afecta á fluidez.
   function vibrar(patron){
-    if (!sonidoOn || !navigator.vibrate) return;
+    if (!navigator.vibrate) return;
     try { navigator.vibrate(patron); } catch(e){}
   }
   function asegurarAudio(){
@@ -8928,7 +8928,7 @@
     cuentaLetsGoEl.classList.add('pop');
     cuentaAtrasEl.setAttribute('aria-label', "¡Íscalle lura, Paco!");
     tono(1180, 1560, 0.20, 'square', 0.05);
-    vibrar(35);
+    vibrar(60);
     empezar(true);
     cuentaLetsGoTimer = setTimeout(function(){
       cuentaAtrasEl.hidden = true;
@@ -9108,7 +9108,7 @@
     comprobarMedallas(false);
     rexistrarPartida();
     tono(300, 60, 0.4, 'sawtooth', 0.06);
-    vibrar([50, 45, 50]);   // dobre toque ao chocar
+    vibrar([140, 60, 220]);   // golpe forte ao chocar
     ovTitulo.textContent = esRecord ? 'Novo récord!' : 'Ai, Paco!';
     ovTexto.textContent = puntos >= 600 ? 'Que carreira, reporteiro.' :
                           puntos >= 300 ? (esEEUU() ? 'Boa primicia, pero o estandarte de EEUU pilloute.' : esBrasil() ? 'Boa primicia, pero o estandarte do Brasil pilloute.' : esGranBretana() ? 'Boa primicia, pero o estandarte pilloute.' : esMoscu() ? 'Boa primicia, pero o estandarte pilloute.' : esXapon() ? 'Boa primicia, pero a rama de sakura pilloute.' : 'Boa primicia, pero a tremoia pilloute.') :
@@ -9198,7 +9198,7 @@
       setTimeout(function(){ tono(f, f, 0.22, 'square', 0.045); }, i * 140);
     });
     setTimeout(function(){ tono(1319, 1319, 0.45, 'square', 0.05); }, 580);
-    vibrar([80, 60, 80, 60, 180]);
+    vibrar([100, 60, 100, 60, 240]);
   }
   function mostrarPausa(){
       necesitaRedibujo = true;
@@ -9410,7 +9410,7 @@
         textoFlotante(d.x, d.y - 18 * S, '+' + pts, '#b8860b');
         tono(760 + Math.min(combo, 10) * 55, 1140 + Math.min(combo, 10) * 55,
              0.11, 'square', 0.032);
-        vibrar(12);   // toque curto ao recoller o Ravachol
+        vibrar(55);   // toque claro ao recoller o Ravachol (12 ms non se notaba)
         comprobarMedallas(true);
         continue;
       }
@@ -9713,7 +9713,7 @@
               });
             }
           }
-          vibrar(30);   // toque curto ao subir de nivel
+          vibrar([60, 40, 60]);   // toque ao subir de nivel
           tono(660, 990, 0.16, 'square', 0.045);
           setTimeout(function(){ tono(990, 1320, 0.18, 'square', 0.045); }, 120);
         }
